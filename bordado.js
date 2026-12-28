@@ -1,5 +1,5 @@
 /* Bordado: preenche letras e formas com pontos de linha, um a um. Usado no site (nomes) e para fazer as imagens. */
-const Bordado = (() => {
+window.Bordado = (() => {
   const rng = (s) => () => ((s = Math.imul(s ^ (s >>> 15), 1 | s), s = (s + Math.imul(s ^ (s >>> 7), 61 | s)) ^ s, ((s ^ (s >>> 14)) >>> 0) / 4294967296));
   const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
   const tom = (h, k) => { const c = hex(h); return `rgb(${c.map((v) => Math.max(0, Math.min(255, Math.round(k > 0 ? v + (255 - v) * k : v * (1 + k))))).join(",")})`; };
@@ -35,7 +35,7 @@ const Bordado = (() => {
     }
     return out;
   }
-  const LETRAS = { manuscrita: { f: '"Parisienne"', k: 1 }, classica: { f: '"Gilda Display"', k: 0.86 } };
+  const LETRAS = { manuscrita: { f: '"Parisienne"', k: 1 }, classica: { f: '"Young Serif"', k: 0.8 } };
   function nome(texto, { x, y, larg, alt, rot = 0, cor, letra = "manuscrita", w }) {
     if (!texto) return [];
     const L = LETRAS[letra] || LETRAS.manuscrita, q = 2, cv = document.createElement("canvas"); let cx = cv.getContext("2d", { willReadFrequently: true });
