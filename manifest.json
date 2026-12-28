@@ -1,0 +1,30 @@
+{
+ "id": "./",
+ "name": "Essência Criativa",
+ "short_name": "Essência",
+ "description": "Artigos artesanais, feitos à mão",
+ "lang": "pt-PT",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#1f3f30",
+ "icons": [
+  {
+   "src": "img/icone-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "img/icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "img/icone-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
