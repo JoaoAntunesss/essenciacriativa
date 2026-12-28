@@ -1,5 +1,5 @@
 // Imagens e letras: responde logo com a cópia guardada e atualiza por trás. Página e código: rede primeiro, para as novidades aparecerem.
-const CACHE = "ec-site-4";
+const CACHE = "ec-site-5";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((l) => Promise.all(l.filter((k) => k.startsWith("ec-site-") && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 const guarda = (r, x) => { if (x.ok) { const c = x.clone(); return caches.open(CACHE).then((k) => k.put(r, c)); } };
