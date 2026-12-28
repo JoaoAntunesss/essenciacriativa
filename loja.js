@@ -1,8 +1,8 @@
 /* A loja organiza-se por tipo de produto. Este ficheiro é público: não pôr aqui nada sobre quem faz cada peça. */
 const TIPOS = [
-  { id: "termicos", cor: "#dfa94f", des: "ramo2.svg", dw: 366, dh: 612, nome: "Sacos térmicos", texto: "Sacos de tecido para aquecer e usar onde sabe bem o calor. Há em formato de almofada e em formato comprido, para o pescoço e os ombros." },
-  { id: "sabonetes", cor: "#edc7a1", des: "papoila.svg", dw: 495, dh: 675, nome: "Sabonetes", texto: "Sabonetes artesanais, cortados e embrulhados à mão. Bons para a casa de banho e para lembranças." },
-  { id: "texteis", cor: "#c9d2b8", des: "flores.svg", dw: 585, dh: 1116, nome: "Têxteis bordados", texto: "Peças para a casa, para o bebé e para o dia a dia, que podem levar um nome bordado." },
+  { id: "termicos", cor: "#dfa94f", nome: "Sacos térmicos", texto: "Sacos de tecido para aquecer e usar onde sabe bem o calor. Há em formato de almofada e em formato comprido, para o pescoço e os ombros." },
+  { id: "sabonetes", cor: "#edc7a1", nome: "Sabonetes", texto: "Sabonetes artesanais, cortados e embrulhados à mão. Bons para a casa de banho e para lembranças." },
+  { id: "texteis", cor: "#c9d2b8", nome: "Têxteis bordados", texto: "Peças para a casa, para o bebé e para o dia a dia, que podem levar um nome bordado." },
 ];
 /* "b" diz onde o nome é bordado, em coordenadas de uma imagem de 1200 x 1200. */
 const PRODUTOS = [
@@ -38,7 +38,7 @@ const fiosHTML = (at, l = Object.keys(FIOS)) => l.map((k) => `<button type="butt
 const tec = (p) => (p.tec ? { manta: "barro", saco: "verde" }[p.id] || "natural" : ""), EXEMPLO = "Leonor";
 function grelha() {
   $("filtros").innerHTML = [{ id: "tudo", nome: "Tudo" }, ...TIPOS].map((c) => `<button type="button" data-cat="${c.id}" aria-pressed="${c.id === filtro}">${c.nome}</button>`).join("");
-  $("grelha").innerHTML = TIPOS.filter((t) => filtro === "tudo" || t.id === filtro).map((t) => { const l = PRODUTOS.filter((p) => p.cat === t.id); return `<section class="gp" style="--c:${t.cor}"><header><h3>${t.nome}</h3><p>${t.texto}</p><img src="img/${t.des}" width="${t.dw}" height="${t.dh}" alt="" loading="lazy"></header><div class="gr n${l.length}">` + l.map((p) => `<article class="ct-b"><a class="ct" href="#p-${p.id}"><div class="peca">${im(p, tec(p), l.length === 2 ? "(max-width:820px) 46vw, 430px" : "(max-width:560px) 46vw, 290px", `loading="lazy" decoding="async" alt="${p.nome}"`)}${p.exemplo ? `<span class="ex">Exemplo</span>` : ""}</div><h4>${p.nome}</h4><p><span>${p.frase}</span><b>${eur(p.preco)}</b></p></a>${p.b ? `<a class="bt c" href="#p-${p.id}">Escolher</a>` : `<button class="bt c" type="button" data-junta="${p.id}" aria-label="Pôr ${p.nome} no cesto">Pôr no cesto</button>`}</article>`).join("") + `</div></section>`; }).join("");
+  $("grelha").innerHTML = TIPOS.filter((t) => filtro === "tudo" || t.id === filtro).map((t) => { const l = PRODUTOS.filter((p) => p.cat === t.id); return `<section class="gp" style="--c:${t.cor}"><header><h3>${t.nome}</h3><p>${t.texto}</p></header><div class="gr n${l.length}">` + l.map((p) => `<article class="ct-b"><a class="ct" href="#p-${p.id}"><div class="peca">${im(p, tec(p), l.length === 2 ? "(max-width:820px) 46vw, 430px" : "(max-width:560px) 46vw, 290px", `loading="lazy" decoding="async" alt="${p.nome}"`)}${p.exemplo ? `<span class="ex">Exemplo</span>` : ""}</div><h4>${p.nome}</h4><p><span>${p.frase}</span><b>${eur(p.preco)}</b></p></a>${p.b ? `<a class="bt c" href="#p-${p.id}">Escolher</a>` : `<button class="bt c" type="button" data-junta="${p.id}" aria-label="Pôr ${p.nome} no cesto">Pôr no cesto</button>`}</article>`).join("") + `</div></section>`; }).join("");
 }
 $("filtros").addEventListener("click", (e) => { const b = e.target.closest("[data-cat]"); if (b) { filtro = b.dataset.cat; grelha(); $("filtros").querySelector(`[data-cat="${filtro}"]`).focus(); } });
 
