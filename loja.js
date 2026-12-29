@@ -2,7 +2,9 @@
 const TIPOS = [
   { id: "termicos", cor: "#dfa94f", des: "bordado-ramo.webp", dw: 260, dh: 435, nome: "Sacos térmicos", texto: "Sacos de tecido para aquecer e usar onde sabe bem o calor. Há em formato de almofada e em formato comprido, para o pescoço e os ombros." },
   { id: "sabonetes", cor: "#edc7a1", des: "bordado-papoila.webp", dw: 340, dh: 464, nome: "Sabonetes", texto: "Sabonetes artesanais, cortados e embrulhados à mão. Bons para a casa de banho e para lembranças." },
-  { id: "texteis", cor: "#c9d2b8", des: "bordado-flores.webp", dw: 460, dh: 877, nome: "Têxteis bordados", texto: "Peças para a casa, para o bebé e para o dia a dia, que podem levar um nome bordado." },
+  /* só aparecem quando houver peças destes tipos */
+  { id: "bijuteria", cor: "#c9d2b8", des: "bordado-flores.webp", dw: 460, dh: 877, nome: "Bijuteria", texto: "Peças para usar no dia a dia ou para oferecer." },
+  { id: "decorativos", cor: "#dfa94f", des: "bordado-ramo.webp", dw: 260, dh: 435, nome: "Artigos decorativos", texto: "Peças para dar um toque pessoal à casa." },
 ];
 /* "b" diz onde o nome é bordado, em coordenadas de uma imagem de 1200 x 1200. */
 const PRODUTOS = [
@@ -11,9 +13,6 @@ const PRODUTOS = [
   { id: "sabonete-azeite", bem: ["Lavar a pele com suavidade, todos os dias", "Cuidar da pele sem perfume nem corantes", "Ter um só sabonete para mãos, corpo e rosto"], nome: "Sabonete de azeite", cat: "sabonetes", exemplo: true, preco: 5.5, frase: "Suave, sem corantes", texto: "Um sabonete simples, à base de azeite, sem perfume nem corantes. Cada barra é cortada à mão, por isso há pequenas diferenças entre elas.", ficha: {} },
   { id: "sabonete-laranja", bem: ["Começar o dia com um cheiro fresco a laranja", "Esfoliar levemente, com a casca moída", "Tirar os cheiros da cozinha das mãos"], nome: "Sabonete de laranja", cat: "sabonetes", exemplo: true, preco: 5.5, frase: "Com casca de laranja", texto: "Um sabonete de azeite com casca de laranja, de cheiro fresco. Cada barra é cortada à mão, por isso há pequenas diferenças entre elas.", ficha: {} },
   { id: "sabonete-aveia", bem: ["Lavar com suavidade a pele seca", "Esfoliar levemente, com os flocos de aveia", "Deixar a pele macia ao toque"], nome: "Sabonete de aveia e mel", cat: "sabonetes", exemplo: true, preco: 5.5, frase: "Com flocos de aveia", texto: "Um sabonete de azeite com flocos de aveia e mel. Cada barra é cortada à mão, por isso há pequenas diferenças entre elas.", ficha: {} },
-  { id: "almofada", bem: ["Dar um toque pessoal à sala ou ao quarto", "Acertar na prenda de casamento, de aniversário ou de casa nova"], nome: "Almofada Ramo", cat: "texteis", exemplo: true, tec: true, preco: 42, frase: "Capa de linho com ramo bordado", texto: "Capa de almofada em linho, com um ramo bordado e o nome por baixo. Fecha atrás com botões.", ficha: {}, b: { x: 588, y: 832, larg: 540, alt: 168, rot: -0.045 } },
-  { id: "manta", bem: ["Aconchegar o bebé ao colo ou no carrinho", "Guardar uma recordação com o nome dele", "Acertar na prenda de nascimento ou de batizado"], nome: "Manta de bebé", cat: "texteis", exemplo: true, tec: true, preco: 48, frase: "Com o nome do bebé", texto: "Uma manta leve para o colo ou para o carrinho, com o nome entre dois ramos.", ficha: {}, b: { x: 603, y: 712, larg: 600, alt: 190, rot: -0.03 } },
-  { id: "saco", bem: ["Levar as compras, a praia ou o trabalho num só saco", "Gastar menos sacos de plástico", "Acertar na prenda para uma amiga, uma professora ou a mãe"], nome: "Saco Jardim", cat: "texteis", exemplo: true, tec: true, preco: 28, frase: "Saco de pano com alças", texto: "Um saco resistente para o dia a dia, com alças cosidas em cruz e bainha reforçada.", ficha: {}, b: { x: 600, y: 965, larg: 480, alt: 150 } },
 ];
 {
 const $ = (i) => document.getElementById(i), P = (id) => PRODUTOS.find((p) => p.id === id), eur = (n) => n.toLocaleString("pt-PT", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + "\u00a0€";
