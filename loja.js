@@ -1,10 +1,10 @@
 /* A loja organiza-se por tipo de produto. Este ficheiro é público: não pôr aqui nada sobre quem faz cada peça. */
 const TIPOS = [
-  { id: "termicos", cor: "#b9c5a5", des: "bordado-ramo.webp", dw: 260, dh: 435, nome: "Sacos térmicos", texto: "Sacos de tecido para aquecer e usar onde sabe bem o calor. Há em formato de almofada e em formato comprido, para o pescoço e os ombros." },
-  { id: "sabonetes", cor: "#efc6bf", des: "bordado-papoila.webp", dw: 340, dh: 464, nome: "Sabonetes", texto: "Sabonetes artesanais, cortados e embrulhados à mão. Bons para a casa de banho e para lembranças." },
+  { id: "termicos", cor: "#b9c5a5", des: "flor-ramo.webp", dw: 260, dh: 435, nome: "Sacos térmicos", texto: "Sacos de tecido para aquecer e usar onde sabe bem o calor. Há em formato de almofada e em formato comprido, para o pescoço e os ombros." },
+  { id: "sabonetes", cor: "#efc6bf", des: "flor-rosa.webp", dw: 340, dh: 464, nome: "Sabonetes", texto: "Sabonetes artesanais, cortados e embrulhados à mão. Bons para a casa de banho e para lembranças." },
   /* só aparecem quando houver peças destes tipos */
-  { id: "bijuteria", cor: "#f0e4c0", des: "bordado-flores.webp", dw: 460, dh: 877, nome: "Bijuteria", texto: "Peças para usar no dia a dia ou para oferecer." },
-  { id: "decorativos", cor: "#edd38f", des: "bordado-ramo.webp", dw: 260, dh: 435, nome: "Artigos decorativos", texto: "Peças para dar um toque pessoal à casa." },
+  { id: "bijuteria", cor: "#f0e4c0", des: "flor-grande.webp", dw: 460, dh: 877, nome: "Bijuteria", texto: "Peças para usar no dia a dia ou para oferecer." },
+  { id: "decorativos", cor: "#edd38f", des: "flor-ramo.webp", dw: 260, dh: 435, nome: "Artigos decorativos", texto: "Peças para dar um toque pessoal à casa." },
 ];
 /* "b" diz onde o nome é bordado, em coordenadas de uma imagem de 1200 x 1200. */
 const PRODUTOS = [
